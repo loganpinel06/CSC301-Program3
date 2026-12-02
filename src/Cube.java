@@ -4,6 +4,8 @@
 //Has 6 faces, with 9 color stickers each 
 //Total 54 stickers 
 
+import java.util.Arrays;
+
 //class definition
 public final class Cube {
     //final variables for the number of faces, stickers per face, and total stickers
@@ -48,5 +50,58 @@ public final class Cube {
     //gets the actual color value for the terminal representation of a specific sticker
     public Color getSticker(Face face, int row, int col) {
         return Color.fromIndex(stickers[index(face, row, col)]);
+    }
+
+    //---------- moves ----------
+
+    //returns a NEW cube with the move applied; this cube is never changed.
+    //Keeping cubes immutable means a cube already stored in a queue or HashMap can't be altered by accident.
+    public Cube apply(Move move) {
+        int[] perm = move.permutation();
+        byte[] next = new byte[STICKERS];
+        for (int i = 0; i < STICKERS; i++) {
+            //new position i takes the sticker that was at perm[i]
+            next[i] = stickers[perm[i]];
+        }
+        return new Cube(next);
+    }
+
+    //applies several moves in order, e.g. cube.apply(Move.R, Move.U, Move.R_PRIME)
+    public Cube apply(Move... moves) {
+        Cube result = this;
+        for (Move move : moves) {
+            result = result.apply(move);
+        }
+        return result;
+    }
+
+    //solved when every sticker matches its own face's center color
+    public boolean isSolved() {
+        for (int i = 0; i < STICKERS; i++) {
+            if (stickers[i] != stickers[(i / STICKERS_PER_FACE) * STICKERS_PER_FACE + 4]) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    //---------- node identity (needed for the back-tree HashMap) ----------
+
+    //two cubes are equal when every sticker matches, even if they are different objects
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof Cube)) {
+            return false;
+        }
+        return Arrays.equals(stickers, ((Cube) other).stickers);
+    }
+
+    //must agree with equals: equal cubes produce the same hash
+    @Override
+    public int hashCode() {
+        return Arrays.hashCode(stickers);
     }
 }
