@@ -1,6 +1,6 @@
-//AI Asisted
+//AI Assisted
 
-//Handles scarmbling a cube with Java Random.
+//Handles scrambling a cube with Java Random.
 //Does not Move the same twice in a row
 
 import java.util.Random;
