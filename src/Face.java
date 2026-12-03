@@ -1,7 +1,7 @@
 //AI Assisted
 
-//Represent the six faces in a fixed (solved) order
-//The Color faces are given orders like up, right, left, front
+//represent the six faces in a fixed (solved) order
+//the Color faces are given orders like up, right, left, front
 
 //enum for face orders and the colors that they match to
 public enum Face {

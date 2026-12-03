@@ -1,6 +1,6 @@
 //AI Assisted
 
-//The six Rubiks Cube colors.
+//the six Rubiks Cube colors.
 
 //define an enum for the Rubiks Cube colors
 //enum so that we have set variables for the color names (ie: Color.RED)

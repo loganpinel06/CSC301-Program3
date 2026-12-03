@@ -52,6 +52,14 @@ public final class Cube {
         return Color.fromIndex(stickers[index(face, row, col)]);
     }
 
+    //returns the raw color number (0-5) of the sticker at array index 0-53
+    //used by cost functions, which run lots of times, so this skips
+    //getSticker's face/row/col math and Color lookups
+    //returns a single value, never the array, so Cube stays immutable
+    public int colorAt(int index) {
+        return stickers[index];
+    }
+
     //---------- moves ----------
 
     //returns a NEW cube with the move applied; this cube is never changed.
