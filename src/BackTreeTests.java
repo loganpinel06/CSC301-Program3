@@ -1,35 +1,26 @@
 //AI Assisted
 
-//Test BackTree using the same failure-counter style as MoveTests.
+//Tests for BackTree. Run with: java -cp out BackTreeTests
 public class BackTreeTests {
-    //Track the number of failed checks.
-    private static int failures = 0;
-
-    //Run with java -cp out BackTreeTests after compiling.
     public static void main(String[] args) {
+        TestReport report = new TestReport("BackTree tests");
         //Use the cost function that counts misplaced stickers.
         CostFunction costFunction = new WrongStickerCost();
 
         //Build a tree containing only the solved root.
+        report.section("Depth-0 tree (limitHash = 0)",
+                       "a tree with no moves holds only the solved cube");
         BackTree rootOnly = new BackTree(new SearchConfig(0, 0, 0), costFunction);
-
-        //Check that the solved cube is present at depth 0.
-        checkRoot(rootOnly);
-
-        //Check that the root is stored exactly once.
-        check(rootOnly.countAtCost(0) == 1, "Depth-0 tree stores one solved node");
-
-        //Check that depth 0 excludes a cube one move away.
-        check(rootOnly.find(Cube.solved().apply(Move.R)) == null,
-              "Depth-0 tree excludes R");
+        checkRoot(report, rootOnly);
+        report.check(rootOnly.countAtCost(0) == 1, "the solved root is stored exactly once");
+        report.check(rootOnly.find(Cube.solved().apply(Move.R)) == null, "a cube one move away (R) is not in the tree");
 
         //Build through depth 3 for Table 1 and exhaustive scramble checks.
+        report.section("Depth-3 tree vs. the paper's Table 1",
+                       "the number of stored cubes for every cost must match the paper's level-3 column");
         BackTree depthThree = new BackTree(new SearchConfig(0, 0, 3), costFunction);
-
-        //Confirm that lookup still returns the root in a larger tree.
-        checkRoot(depthThree);
-
-        //List Table 1 counts for costs 0 through 48 at depth 3.
+        checkRoot(report, depthThree);
+        //Table 1 counts for costs 0 through 48 at depth 3.
         int[] expectedThree = {
             //Costs 0 through 9.
             1, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -42,20 +33,25 @@ public class BackTreeTests {
             //Costs 40 through 48.
             0, 0, 0, 0, 0, 0, 0, 0, 0
         };
-
-        //Compare every cost bucket and the total against Table 1.
-        checkCounts(depthThree, expectedThree, 4339, 3);
+        checkCounts(report, depthThree, expectedThree, 4339, 3);
 
         //Check every move sequence of lengths 0 through limitHash.
-        checkScrambles(depthThree, Cube.solved(), 3, "");
+        report.section("Every sequence of up to 3 moves (depth-3 tree)",
+                       "all 6,175 sequences of 0-3 moves (any of the 18 moves each time) must be found, "
+                       + "and pathToRoot() must solve them");
+        TestReport.Group found = report.group("every sequence is found in the tree");
+        TestReport.Group solvedBack = report.group("pathToRoot() solves every found sequence");
+        checkScrambles(depthThree, Cube.solved(), 3, "", found, solvedBack);
+        found.finish();
+        solvedBack.finish();
 
         //Build through depth 4 to check the next Table 1 column.
+        report.section("Depth-4 tree vs. the paper's Table 1",
+                       "the level-4 column must match too; 55 copies of the solved cube are stored, "
+                       + "but the first one found must still be the depth-0 root");
         BackTree depthFour = new BackTree(new SearchConfig(0, 0, 4), costFunction);
-
-        //Check that repeated solved states do not hide the original root.
-        checkRoot(depthFour);
-
-        //List Table 1 counts for costs 0 through 48 at depth 4.
+        checkRoot(report, depthFour);
+        //Table 1 counts for costs 0 through 48 at depth 4.
         int[] expectedFour = {
             //Costs 0 through 9.
             55, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -68,100 +64,53 @@ public class BackTreeTests {
             //Costs 40 through 48.
             1776, 0, 0, 0, 0, 0, 0, 0, 0
         };
+        checkCounts(report, depthFour, expectedFour, 65089, 4);
 
-        //Compare every cost bucket and the total against Table 1.
-        checkCounts(depthFour, expectedFour, 65089, 4);
-
-        //Print the final result using the same style as your other tests.
-        System.out.println(failures == 0 ? "All back-tree tests passed." : failures + " test(s) FAILED.");
+        report.finish();
     }
 
     //Check that the solved cube is found as the original depth-0 root.
-    private static void checkRoot(BackTree tree) {
-        //Look up the solved cube.
+    private static void checkRoot(TestReport report, BackTree tree) {
         SearchNode root = tree.find(Cube.solved());
-
-        //Report a missing root.
-        check(root != null, "Solved cube is found");
-
+        report.check(root != null, "the solved cube is found");
         //Avoid calling methods on a missing node.
         if (root == null) {
-            //End this helper after reporting the failure.
             return;
         }
-
-        //The first matching solved node should be at depth 0.
-        check(root.depth() == 0, "Solved cube is found at depth 0");
-
-        //A root has no parent.
-        check(root.parent() == null, "Solved root has no parent");
-
-        //Returning from the root requires no moves.
-        check(root.pathToRoot().length == 0, "Solved root has an empty return path");
+        report.check(root.depth() == 0 && root.parent() == null && root.pathToRoot().length == 0,
+                     "it is the depth-0 root (no parent, empty return path)");
     }
 
     //Compare stored node counts with one column of Table 1.
-    private static void checkCounts(BackTree tree, int[] expected, int expectedTotal, int depth) {
-        //Start the total stored-node count at zero.
+    private static void checkCounts(TestReport report, BackTree tree, int[] expected, int expectedTotal, int depth) {
+        TestReport.Group buckets = report.group("every cost bucket (0-48) matches Table 1 at depth " + depth);
         int total = 0;
-
-        //Visit every possible sticker cost from 0 through 48.
         for (int cost = 0; cost < expected.length; cost++) {
-            //Read the actual number of stored nodes for this cost.
             int actual = tree.countAtCost(cost);
-
-            //Check this bucket against the paper.
-            check(actual == expected[cost],
-                  "Depth " + depth + ", cost " + cost
-                  + ": expected " + expected[cost] + ", got " + actual);
-
-            //Include this bucket in the total.
+            buckets.check(actual == expected[cost], "cost " + cost + ": expected " + expected[cost] + ", got " + actual);
             total += actual;
         }
-
-        //Check the cumulative number of nodes through this depth.
-        check(total == expectedTotal, "Depth " + depth + " total is " + expectedTotal);
+        buckets.finish();
+        report.check(total == expectedTotal, "total stored nodes: " + total + " (paper: " + expectedTotal + ")");
     }
 
-    //Test the current cube, then recursively generate longer scrambles.
-    private static void checkScrambles(BackTree tree, Cube cube, int remaining, String sequence) {
-        //Look up the cube produced by the current sequence.
+    //Test the current cube, then recursively generate longer sequences.
+    private static void checkScrambles(BackTree tree, Cube cube, int remaining, String sequence,
+                                       TestReport.Group found, TestReport.Group solvedBack) {
+        String name = "[" + sequence.trim() + "]";
         SearchNode match = tree.find(cube);
-
-        //Check that the back tree contains this cube.
-        check(match != null, "Found scramble [" + sequence.trim() + "]");
-
+        found.check(match != null, name + " not found");
         //Only test the return path when a match exists.
         if (match != null) {
-            //Apply the matching node's return path to the scrambled cube.
-            Cube result = cube.apply(match.pathToRoot());
-
-            //Check that the return path reaches the solved state.
-            check(result.equals(Cube.solved()), "Solved scramble [" + sequence.trim() + "]");
+            solvedBack.check(cube.apply(match.pathToRoot()).equals(Cube.solved()), name + " not solved by pathToRoot()");
         }
-
         //Stop extending sequences when they reach the chosen limit.
         if (remaining == 0) {
-            //Return to the previous recursive call.
             return;
         }
-
         //Try all 18 moves, including turns of the previous face.
         for (Move move : Move.values()) {
-            //Extend the scramble by one move and reduce the remaining depth.
-            checkScrambles(tree, cube.apply(move), remaining - 1, sequence + move + " ");
-        }
-    }
-
-    //Record failures using the same helper pattern as MoveTests.
-    private static void check(boolean ok, String name) {
-        //Print information only when a check fails.
-        if (!ok) {
-            //Increase the total failure count.
-            failures++;
-
-            //Identify the failed check.
-            System.out.println("FAIL: " + name);
+            checkScrambles(tree, cube.apply(move), remaining - 1, sequence + move + " ", found, solvedBack);
         }
     }
 }
