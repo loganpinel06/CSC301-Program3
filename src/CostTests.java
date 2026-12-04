@@ -1,5 +1,6 @@
+//AI Assisted
+
 //tests for cost function (WrongStickerCost)
-//AI recommended I make something similar to MoveTests.java which I had it generate for testing the Cost functions
 
 public class CostTests {
     private static int failures = 0;
