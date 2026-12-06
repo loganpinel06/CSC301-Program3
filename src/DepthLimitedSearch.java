@@ -1,3 +1,5 @@
+//Sofija
+
 //AI Assisted
 
 //Depth-limited search (DLS) from the paper.
@@ -21,8 +23,7 @@ public final class DepthLimitedSearch extends Search {
         this(config, costFunction, backTree, true);
     }
 
-    public DepthLimitedSearch(SearchConfig config, CostFunction costFunction, BackTree backTree,
-                              boolean checkEveryDepth) {
+    public DepthLimitedSearch(SearchConfig config, CostFunction costFunction, BackTree backTree, boolean checkEveryDepth) {
         super(costFunction);
         this.backTree = backTree;
         this.limitDFS = config.limitDFS();

@@ -1,4 +1,5 @@
-//AI Assisted
+//Foundation AI Generated
+//Personally, went through to understand and tweak
 
 //represent the six faces in a fixed (solved) order
 //the Color faces are given orders like up, right, left, front

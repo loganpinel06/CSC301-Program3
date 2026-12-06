@@ -1,4 +1,4 @@
-//AI Assisted
+//AI Generated
 
 import java.util.Arrays;
 

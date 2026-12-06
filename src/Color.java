@@ -1,4 +1,5 @@
-//AI Assisted
+//Foundation AI Generated
+//Personally, went through to understand and tweak
 
 //the six Rubiks Cube colors.
 

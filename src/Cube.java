@@ -1,4 +1,5 @@
-//AI Assisted
+//Foundation AI Generated
+//Personally, went through to understand and tweak
 
 //Cube.java holds the state of the Cube
 //Has 6 faces, with 9 color stickers each 

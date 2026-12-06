@@ -1,4 +1,5 @@
-//AI Assisted
+//Foundation AI Generated
+//Personally, went through to understand and tweak
 
 /**
  * Prints the cube as an unfolded "vertical cross" net, like rubasciicube:

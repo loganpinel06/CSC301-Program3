@@ -1,4 +1,5 @@
-//AI Assisted
+//Foundation AI Generated
+//Personally, went through to understand and tweak
 
 //Handles scrambling a cube with Java Random.
 //Does not Move the same twice in a row

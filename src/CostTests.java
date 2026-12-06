@@ -1,4 +1,4 @@
-//AI Assisted
+//AI Generated
 
 //tests for cost function (WrongStickerCost). Run with: java -cp out CostTests
 public class CostTests {

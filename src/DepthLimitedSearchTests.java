@@ -1,4 +1,4 @@
-//AI Assisted
+//AI Generated
 
 //Tests for DepthLimitedSearch. Run with: java -cp out DepthLimitedSearchTests
 public class DepthLimitedSearchTests {

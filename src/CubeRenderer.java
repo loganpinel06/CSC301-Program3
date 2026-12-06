@@ -1,4 +1,4 @@
-//AI Assisted
+//AI Generated
 
 //define an interface that the ASCII renderer for the cube to be printed in the terminal
 //must follow

@@ -1,4 +1,5 @@
-//AI Assisted
+//Foundation AI Generated
+//Personally, went through to understand and tweak
 
 //The 18 moves of the cube: 6 faces x 3 turn amounts (clockwise, half, counter-clockwise).
 //Each move is stored as a permutation of the 54 sticker indices:

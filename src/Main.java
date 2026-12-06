@@ -1,3 +1,7 @@
+//Logan & Sofija
+
+//AI Assisted
+
 public class Main {
     private static final int DEMO_SCRAMBLE_LENGTH = 7;
 
