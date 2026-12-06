@@ -19,3 +19,8 @@ java -cp out Main
 | 7. DLS and matching           | DLS from each front-tree edge node, looking each node up in the back tree; join the paths and invert the back-tree half               | **You**                                      | It solves scrambles up to the combined limit, and applying the printed solution really does solve the cube |
 | 8. Benchmark and experiments  | Benchmark mode; try different limits, pruning on or off, and different representations or cost functions                              | Benchmark: AI may help. Experiments: **you** | The diary has tables of results                                                                            |
 | 9. Cleanup and video          | Javadoc, README run instructions, record the video                                                                                    | —                                            | Ready to submit                                                                                            |
+
+### Terminology
+
+Front Tree means starting from a scrambled cube
+Back Tree means starting from a solved cube
