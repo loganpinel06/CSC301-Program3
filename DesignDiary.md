@@ -216,6 +216,23 @@ Findings:
 
 ### Faster Back Tree Lookups
 
+We noticed that in our original implementation the BackTree HashMap handled SearchNode lookups poorly.
+The HashMap helped make lookups by cost O(1) becuase they were keys but then the program had to search through the List of SearchNodes to find the match.
+This was ultimately O(n) time.
+We decided to expirement with Storing another HashMap as the value that maps the Cube to the SearchNode.
+This makes matching lookups O(1) just like cost lookups.
+Below are the benchmarks from a few tests ran.
+
+| #        | limitBFS | limitDFS | limitHash | Reach | Scramble length | Cubes | Avg solve time | BackTree build | Solved    |
+| -------- | -------- | -------- | --------- | ----- | --------------- | ----- | -------------- | -------------- | --------- |
+| Baseline | 2        | 2        | 3         | 7     | 7               | 1000  | 4.03 ms        | ~6.4 ms        | 1000/1000 |
+| 1        | 2        | 2        | 4         | 8     | 8               | 50    | 4.03 ms        | ~33.4 ms       | 50/50     |
+| 2        | 2        | 2        | 4         | 8     | 8               | 1000  | 4.33 ms        | ~35.1 ms       | 1000/1000 |
+| 3        | 2        | 2        | 5         | 9     | 9               | 200   | 4.71 ms        | ~274.7 ms      | 200/200   |
+
+This clearly shows that this experiment and update significantly increased the speed of the program, dropping the average solve time when limitHash = 3 by 2 ms.
+Also worth noting is that this.
+
 ### DLS Update
 
 ### BFS Checks BackTree

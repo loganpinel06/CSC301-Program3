@@ -15,7 +15,10 @@ import java.util.ArrayDeque;
 public final class BackTree extends Search {
     //create a map with keys = costs and values = search nodes
     //like the paper suggests
-    private final Map<Integer, List<SearchNode>> nodesByCost = new HashMap<>();
+    //UPDATE FOR EXPERIMENTS, instead of values = list of search nodes
+    //CHANGE -> values = Hashmap (Cube, SearchNode)
+    //This is to increase lookup time so instead of doing O(n) searches through the Array it can just do an O(1) lookup in the Map to find the SearchNode
+    private final Map<Integer, Map<Cube, SearchNode>> nodesByCost = new HashMap<>();
 
     //constructor takes in the config settings (limits) and cost function
     public BackTree(SearchConfig config, CostFunction costFunction) {
@@ -39,17 +42,17 @@ public final class BackTree extends Search {
             SearchNode node = queue.remove();
             //calculate the cost of the nodes cube
             int cost = costFunction.cost(node.cube());
-            //check for this cost in the HashMap and get the list associated with it
-            List<SearchNode> mapList = nodesByCost.get(cost);
+            //check for this cost in the HashMap and get the map associated with it
+            Map<Cube, SearchNode> nodesMap = nodesByCost.get(cost);
             //check if the cost didnt have a list yet
-            if (mapList == null) {
-                //create an empty list for nodes with this cost
-                mapList = new ArrayList<>();
+            if (nodesMap == null) {
+                //create an empty hashmap for nodes with this cost
+                nodesMap = new HashMap<>();
                 //map the new list with the cost in the HashMap
-                nodesByCost.put(cost, mapList);
+                nodesByCost.put(cost, nodesMap);
             }
             //store the node in the list with this cost in the HashMap
-            mapList.add(node);
+            nodesMap.putIfAbsent(node.cube(), node);
             
             //generate the children for this node if the limitHash allows
             if (node.depth() < limitHash) {
@@ -64,33 +67,25 @@ public final class BackTree extends Search {
         //get the passed in cubes cost
         int cost = costFunction.cost(cube);
         //get the list from the HashMap that fits the cost
-        List<SearchNode> mapList = nodesByCost.get(cost);
+        Map<Cube, SearchNode> nodesMap = nodesByCost.get(cost);
         //check if the mapList didn't exist
-        if (mapList == null) {
+        if (nodesMap == null) {
             //this means there wasnt a matching cube so return null
             return null;
         }
-        //loop through each SearchNode in the mapList
-        for (SearchNode node : mapList) {
-            //check if the node equals the passed in cube state
-            if (node.cube().equals(cube)) {
-                //return the matching node
-                return node;
-            }
-        }
-        //otherwise there was no match so return null
-        return null;
+        //return the Node in the nodesMap
+        return nodesMap.get(cube);
     }
 
     //method to check the size of the lists within the map for a specific cost
     //recommended by AI for my BackTreeTests file
     public int countAtCost(int cost) {
         //get the map list
-        List<SearchNode> mapList = nodesByCost.get(cost);
+        Map<Cube, SearchNode> nodesMap = nodesByCost.get(cost);
         //check if empty
-        if (mapList == null) {
+        if (nodesMap == null) {
             return 0;
         }
-        return mapList.size();
+        return nodesMap.size();
     }
 }
