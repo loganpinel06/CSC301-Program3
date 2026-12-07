@@ -14,6 +14,8 @@ public final class FrontBFS extends Search {
     //define the limitBFS from the config so we can use it within this class
     //without passing in the config
     private final int limitBFS;
+    //BackTree definition for Experiment
+    private final BackTree backTree;
 
     //constructor takes in config and costfunction
     public FrontBFS(SearchConfig config, CostFunction costFunction) {
@@ -21,6 +23,14 @@ public final class FrontBFS extends Search {
         super(costFunction);
         //give limitBFS to the object
         this.limitBFS = config.limitBFS();
+        this.backTree = null;
+    }
+
+    //constructor with back tree
+    public FrontBFS(SearchConfig config, CostFunction costFunction, BackTree backTree) {
+        super(costFunction);
+        this.limitBFS = config.limitBFS();
+        this.backTree = backTree;
     }
 
     //define the BFS search function
@@ -46,6 +56,18 @@ public final class FrontBFS extends Search {
                 //return the solving moves (the path as defined by SearchNode class)
                 //also return an empty list for depthLimitNodes so DLS doesnt run
                 return new Result(node.path(), new ArrayList<>());
+            }
+            //check if the back tree is present and quickly check to see if we can skip DLS
+            //this is for experiment
+            if (backTree != null) {
+                //look for the cube state in the back tree
+                SearchNode match = backTree.find(node.cube());
+                //if there was a match
+                if (match != null) {
+                    //combine the front path with the matching nodes path to solved
+                    Move[] solution = join(node.path(), match.pathToRoot());
+                    return new Result(solution, new ArrayList<>());
+                }
             }
             //check if the depth is at the limitBFS
             if (node.depth() == limitBFS) {
@@ -86,4 +108,14 @@ public final class FrontBFS extends Search {
         }
     }
 
+    //join helper function from DLS (for back tree experiment)
+    private static Move[] join(Move[] first, Move[] second) {
+        //new array to hold both first and second array
+        Move[] all = new Move[first.length + second.length];
+        //copy in both arrays
+        System.arraycopy(first, 0, all, 0, first.length);
+        System.arraycopy(second, 0, all, first.length, second.length);
+        //return joined array
+        return all;
+    }
 }

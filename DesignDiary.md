@@ -234,9 +234,31 @@ Below are the benchmarks from a few tests ran.
 This clearly shows that this experiment and update significantly increased the speed of the program, dropping the average solve time when limitHash = 3 by 2 ms.
 Also worth noting is that the benchmark #3 in the table above was not realistically solvable with out previous approach.
 
-### DLS Update
-
 ### BFS Checks BackTree
+
+When playing with the benchmarks and discussing our thoughts with AI, we realized that DLS is the most time consuming algorithm in this program.
+That is because the list of SearchNodes it gets from FrontBFS is extremely long so having to run DLS on each Nodes makes the time taken exponential.
+One experiment we thought of to try and limit the DLS usage and solve short solutions really fast is to allow FrontBFS to check the BackTree.
+Especially now that we updated the BackTree implementation to use a nested HashMap this performance change would be negligable and potentially allow short solutions to skip DLS entirely.
+
+| #        | limitBFS | limitDFS | limitHash | Reach | Scramble length | Cubes | Avg solve time | BackTree build | Solved    |
+| -------- | -------- | -------- | --------- | ----- | --------------- | ----- | -------------- | -------------- | --------- |
+| Baseline | 2        | 2        | 3         | 7     | 7               | 1000  | 3.93 ms        | ~6.3 ms        | 1000/1000 |
+| 1        | 2        | 2        | 5         | 7     | 7               | 500   | 0.06 ms        | ~273.1 ms      | 500/500   |
+| 2        | 2        | 2        | 5         | 9     | 9               | 200   | 4.58 ms        | ~270.4 ms      | 200/200   |
+| 3        | 2        | 1        | 5         | 8     | 8               | 1000  | 0.38 ms        | ~270.5 ms      | 1000/1000 |
+
+Skipped DLS:
+
+- Baseline: 81/1000
+- #1: 500/500
+- #2: 25/200
+- #3: 203/1000
+
+Based on the benchmarks ran above this shows a significant improvement in short solves that the computer can handle.
+Most notably is the run #1 where the average solve time was only 0.06ms which is a crazy difference from previously being around 4.3ms.
+We believe this approach is the best for this program and context as it provides the fastest speeds for finding solutions and allows a good amount of DLS skips.
+In the context of this paper, the program really focuses on shorter scrambles and solves because a computer physically cant handle the 43 quintillion possibilities so we feel this is a great benchmark.
 
 # Conclusion
 

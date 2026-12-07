@@ -83,6 +83,8 @@ public final class Benchmark {
         int solved = 0;
         int valid = 0;
         int longerThanScramble = 0;
+        //how many solves the front BFS finished on its own (via its back-tree lookup), skipping DLS entirely
+        int skippedDls = 0;
         long totalMoves = 0;
         int progressStep = Math.max(1, count / 10);
         long runStart = System.nanoTime();
@@ -104,6 +106,9 @@ public final class Benchmark {
                 if (solution.length > scrambleLength) {
                     longerThanScramble++;
                 }
+                if (solver.lastStage() == Solver.Stage.FRONT_BFS) {
+                    skippedDls++;
+                }
             }
             if ((i + 1) % progressStep == 0 && i + 1 < count) {
                 System.out.printf("  progress: %d/%d (%.1f s so far)%n", i + 1, count, (System.nanoTime() - runStart) / 1e9);
@@ -124,14 +129,16 @@ public final class Benchmark {
                           avgMs, medianMs, maxMs, totalSeconds);
         System.out.printf("Solution length: avg %.2f moves, %d longer than the %d-move scramble%n",
                           avgLength, longerThanScramble, scrambleLength);
+        System.out.printf("Solved by front BFS alone (skipped DLS): %d/%d, needed DLS: %d/%d%n",
+                          skippedDls, solved, solved - skippedDls, solved);
 
         //5. one Markdown table row, ready to paste into the design diary
         System.out.println();
-        System.out.println("| Config | Scramble | Count | Solved | Avg ms | Median ms | Max ms | Avg length | Longer | Build ms |");
-        System.out.println("|---|---|---|---|---|---|---|---|---|---|");
-        System.out.printf("| %s | %d | %d | %d/%d | %.2f | %.2f | %.2f | %.2f | %d | %.1f |%n",
+        System.out.println("| Config | Scramble | Count | Solved | Avg ms | Median ms | Max ms | Avg length | Longer | Skipped DLS | Build ms |");
+        System.out.println("|---|---|---|---|---|---|---|---|---|---|---|");
+        System.out.printf("| %s | %d | %d | %d/%d | %.2f | %.2f | %.2f | %.2f | %d | %d/%d | %.1f |%n",
                           config, scrambleLength, count, solved, count, avgMs, medianMs, maxMs,
-                          avgLength, longerThanScramble, buildMs);
+                          avgLength, longerThanScramble, skippedDls, solved, buildMs);
     }
 
     private static long sum(long[] values) {
