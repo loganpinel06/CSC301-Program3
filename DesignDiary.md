@@ -231,7 +231,7 @@ Below are the benchmarks from a few tests ran.
 | 3        | 2        | 2        | 5         | 9     | 9               | 200   | 4.71 ms        | ~274.7 ms      | 200/200   |
 
 This clearly shows that this experiment and update significantly increased the speed of the program, dropping the average solve time when limitHash = 3 by 2 ms.
-Also worth noting is that this.
+Also worth noting is that the benchmark #3 in the table above was not realistically solvable with out previous approach.
 
 ### DLS Update
 
