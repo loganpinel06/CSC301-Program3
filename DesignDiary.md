@@ -221,6 +221,7 @@ The HashMap helped make lookups by cost O(1) becuase they were keys but then the
 This was ultimately O(n) time.
 We decided to expirement with Storing another HashMap as the value that maps the Cube to the SearchNode.
 This makes matching lookups O(1) just like cost lookups.
+Additionally, we noticed that we were storing duplicate Cube States, which is now removed thanks to the HashMap putIfAbsent method.
 Below are the benchmarks from a few tests ran.
 
 | #        | limitBFS | limitDFS | limitHash | Reach | Scramble length | Cubes | Avg solve time | BackTree build | Solved    |
