@@ -214,6 +214,12 @@ Findings:
   - This could be something to experiment with and change to see if performance improves.
 - Recommended values: limitBFS = 2, limitDFS = 2, limitHash = 3
 
+### Faster Back Tree Lookups
+
+### DLS Update
+
+### BFS Checks BackTree
+
 # Conclusion
 
 answer dr. kutubs discord message
