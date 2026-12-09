@@ -260,6 +260,17 @@ Most notably is the run #1 where the average solve time was only 0.06ms which is
 We believe this approach is the best for this program and context as it provides the fastest speeds for finding solutions and allows a good amount of DLS skips.
 In the context of this paper, the program really focuses on shorter scrambles and solves because a computer physically cant handle the 43 quintillion possibilities so we feel this is a great benchmark.
 
-# Conclusion
+### Larger Scrambles
 
-answer dr. kutubs discord message
+After talking with Dr. Kutub in class I decided to look into larger scrambles to see if there was any performance increases I could make.
+But after running more benchmarks I think that our program already handles all cubes, even larger scrambles, in a respectable amount of time.
+One specific benchmark example:
+
+- limitBFS = 3, limitDFS = 3, limitHash = 6, Scramble = 12, Cubes = 50
+- BackTree = 14,645,089 nodes, build time ~ 5074ms
+- Average solve time = 1412ms = ~1.4seconds
+- Solved all 50 cubes
+- Total time = 70.61seconds
+  From running this benchmark I realized that given the sheer amount of nodes the program has to handle and run through that an average of 1.4 seconds per solve
+  on a scramble of 12 moves is actually not bad at all. I feel that this is actually a reasonable amount of time and that performance enhancements would only offer really small improvements for
+  the amount of work required to change the implementations and algorithms.
