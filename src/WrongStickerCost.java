@@ -1,3 +1,5 @@
+//Logan
+
 //Wrong Sticker Cost handles determining how many stickers on a face are not correct
 //and returns the cost associated with the cube representation
 //this is as defined in the research paper where it talks about having a HashMap where keys 

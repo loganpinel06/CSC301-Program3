@@ -1,4 +1,5 @@
-//AI Generated
+//Foundation AI Generated
+//Personally, went through to understand and tweak
 
 //tests for cost function (WrongStickerCost). Run with: java -cp out CostTests
 public class CostTests {

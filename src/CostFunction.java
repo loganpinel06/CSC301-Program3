@@ -1,3 +1,5 @@
+//Logan
+
 //CostFunction interface that holds the blueprint every cost function must at least follow
 //This design decision is because the rubric says to experiment with different cost functions
 //"whats a good cost function to use" so this interface design will help keep it modular and 

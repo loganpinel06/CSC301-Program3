@@ -1,4 +1,5 @@
-//AI Generated
+//Foundation AI Generated
+//Personally, went through to understand and tweak
 
 //Estimates how much work a SearchConfig asks for, before running it.
 //The counts follow the paper's formulas: 18 children from a root, then 15 per node

@@ -1,4 +1,5 @@
-//AI Generated
+//Foundation AI Generated
+//Personally, went through to understand and tweak
 
 //Checks for the moves (phase 2 of the design diary). Run with: java -cp out MoveTests
 public class MoveTests {

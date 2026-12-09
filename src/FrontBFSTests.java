@@ -1,4 +1,5 @@
-//AI Generated
+//Foundation AI Generated
+//Personally, went through to understand and tweak
 
 //Tests for FrontBFS. Run with: java -cp out FrontBFSTests
 public class FrontBFSTests {

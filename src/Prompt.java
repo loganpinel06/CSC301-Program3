@@ -1,4 +1,5 @@
-//AI Generated
+//Foundation AI Generated
+//Personally, went through to understand and tweak
 
 import java.util.Scanner;
 

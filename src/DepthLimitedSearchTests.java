@@ -1,4 +1,5 @@
-//AI Generated
+//Foundation AI Generated
+//Personally, went through to understand and tweak
 
 //Tests for DepthLimitedSearch. Run with: java -cp out DepthLimitedSearchTests
 public class DepthLimitedSearchTests {

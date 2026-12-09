@@ -1,4 +1,4 @@
-//AI Assisted
+//AI Generated
 
 //Tests for BackTree. Run with: java -cp out BackTreeTests
 //

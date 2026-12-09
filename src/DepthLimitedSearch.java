@@ -1,7 +1,5 @@
 //Sofija
 
-//AI Assisted
-
 //Depth-limited search (DLS) from the paper.
 //Starting from a node on the front BFS frontier, go down limitDFS more moves
 //and check each cube against the back tree built from the solved cube.

@@ -1,3 +1,5 @@
+//Logan
+
 //base for the searching algorithms
 //this is so we can make use of inheritance and keep code modular (recommended by AI)
 

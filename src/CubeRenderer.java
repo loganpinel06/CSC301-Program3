@@ -1,4 +1,5 @@
-//AI Generated
+//Foundation AI Generated
+//Personally, went through to understand and tweak
 
 //define an interface that the ASCII renderer for the cube to be printed in the terminal
 //must follow

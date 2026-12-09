@@ -1,3 +1,5 @@
+//Logan
+
 //SearchNode.java
 //represents one node in a search tree (front tree or back tree as defined in paper)
 //holds the cube representation within the node and links to the parent (cube representation)

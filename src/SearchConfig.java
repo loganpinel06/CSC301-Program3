@@ -1,3 +1,5 @@
+//Logan
+
 //stores the parameters defined by the research paper
 //limitBFS
 //limitDFS

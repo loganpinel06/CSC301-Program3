@@ -19,6 +19,7 @@ public class Main {
     //Shortcuts, handy for scripts and for repeating an experiment exactly:
     //  java -cp out Main "R U2 F'"   (solve this scramble with the default limits)
     //  java -cp out Main bench <limitBFS> <limitDFS> <limitHash> <scrambleLength> <count> [seed]
+    // example (java -cp out Main bench 2 2 3 7 1000)
     public static void main(String[] args) {
         //benchmark shortcut: scramble and solve many cubes, then print timing
         if (args.length > 0 && args[0].equals("bench")) {

@@ -1,3 +1,5 @@
+//Logan
+
 //handles Front BFS implementaion from the paper
 //starts with a scrambled cube and searches through every reachable state with BFS
 //returns either a solution or the level at limitBFS to move to DLS
